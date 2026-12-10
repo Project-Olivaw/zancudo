@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+# Rust
+firmware/target/
+firmware/target-xtensa/
+# Python
+sim/.venv/
+sim/out/
+.pytest_cache/
+.ruff_cache/
+# Video
+video/node_modules/
+video/out/

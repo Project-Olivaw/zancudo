@@ -1,0 +1,17 @@
+[package]
+name = "zancudo-sts"
+description = "Feetech STS/SMS serial bus servo protocol, sans-IO: instruction packets, status parser, register map, feedback decoding and a simulated bus for tests"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

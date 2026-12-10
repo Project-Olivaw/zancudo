@@ -1,0 +1,67 @@
+# Zancudo firmware: ESP32 DevKit V1 (ESP32-WROOM-32, dual core, FPU) + 12 x Feetech STS3215 on one
+# half-duplex UART + MPU-6500.
+#
+# Two kinds of members (the lazaro / sesame-fw pattern):
+# - host-testable `no_std` libraries, the std `zancudo-sitl` (the core behind stdin/stdout for
+#   MuJoCo) and the std `zancudo-bus` (the bench tool for the Waveshare adapter), tested with
+#   stable Rust from here;
+# - the board crate and the `zancudo-fw` binary, built only for `xtensa-esp32-none-elf` from inside
+#   their own directories (each has a `rust-toolchain.toml`, the binary a `.cargo/config.toml`).
+#
+# Host gate:  cargo test && cargo clippy --all-targets -- -D warnings
+# Firmware:   cd zancudo-fw && . ~/export-esp.sh && cargo build --release
+[workspace]
+resolver = "2"
+members = [
+    "zancudo-params",
+    "zancudo-sts",
+    # "zancudo-kin",
+    # "zancudo-gait",
+    # "zancudo-safety",
+    # "zancudo-core",
+    # "zancudo-sitl",
+    # "zancudo-bus",
+]
+exclude = ["zancudo-board", "zancudo-fw"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/Project-Olivaw/zancudo"
+
+[workspace.dependencies]
+zancudo-params = { path = "zancudo-params" }
+zancudo-sts = { path = "zancudo-sts" }
+zancudo-kin = { path = "zancudo-kin" }
+zancudo-gait = { path = "zancudo-gait" }
+zancudo-safety = { path = "zancudo-safety" }
+zancudo-core = { path = "zancudo-core" }
+# Shared joint-motion crate (JointSpec, SlewLimiter). Path dependency, as sesame-fw does; switch to
+# `{ git = "https://github.com/Project-Olivaw/olivaw-motion", tag = "v0.1.0" }` once published.
+olivaw-motion = { path = "../../olivaw-motion" }
+libm = "0.2"
+serde_json = "1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+module_name_repetitions = "allow"
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_sign_loss = "allow"
+cast_lossless = "allow"
+cast_precision_loss = "allow"
+doc_markdown = "allow"
+many_single_char_names = "allow"
+needless_range_loop = "allow"
+similar_names = "allow"
+
+[profile.dev]
+opt-level = 1

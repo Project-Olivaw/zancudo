@@ -1,0 +1,12 @@
+[package]
+name = "zancudo-params"
+description = "Robot constants generated from hardware/params.toml (never edited by hand)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
