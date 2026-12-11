@@ -1,0 +1,21 @@
+[package]
+name = "zancudo-core"
+description = "Zancudo's control loop with no I/O in it: feedback in, goal positions out. The same code runs on the ESP32 and in the simulator"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+zancudo-params = { path = "../zancudo-params" }
+zancudo-sts = { path = "../zancudo-sts" }
+zancudo-kin = { path = "../zancudo-kin" }
+zancudo-gait = { path = "../zancudo-gait" }
+zancudo-safety = { path = "../zancudo-safety" }
+olivaw-motion.workspace = true
+libm.workspace = true
+
+[lints]
+workspace = true

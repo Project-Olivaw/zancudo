@@ -1,0 +1,44 @@
+[project]
+name = "zancudo-sim"
+version = "0.1.0"
+description = "MuJoCo simulation of Zancudo, a 12-servo quadruped, with the firmware's own gait code in the loop"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = [
+    "mujoco>=3.3",
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+    "imageio[ffmpeg]>=2.35",
+]
+
+[project.scripts]
+zancudo = "zancudo_sim.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6", "pyright>=1.1.380"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/zancudo_sim"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N"]
+ignore = ["N803", "N806", "RUF001", "RUF002", "RUF003", "RUF012", "E741"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+reportMissingTypeStubs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

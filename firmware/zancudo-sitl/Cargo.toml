@@ -1,0 +1,17 @@
+[package]
+name = "zancudo-sitl"
+description = "Software in the loop: the firmware's control loop as a host program the simulator drives over stdin and stdout"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+zancudo-core = { path = "../zancudo-core" }
+zancudo-sts = { path = "../zancudo-sts" }
+serde_json.workspace = true
+
+[lints]
+workspace = true

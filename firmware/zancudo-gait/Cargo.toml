@@ -1,0 +1,15 @@
+[package]
+name = "zancudo-gait"
+description = "Gait generation for a quadruped: phase per leg, stance and swing foot trajectories, walk and trot, body sway, velocity and height commands"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+libm.workspace = true
+
+[lints]
+workspace = true

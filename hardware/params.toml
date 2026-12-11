@@ -93,7 +93,8 @@ abduction_range_deg = [-20.0, 20.0]     # + = foot outwards; the hip servos of a
 hip_out_range_deg = [0.0, 95.0]       # + = thigh swings away from the body (forward on front legs);
                                       # past vertical the knee servo meets the body floor
 knee_range_deg = [0.0, 120.0]         # + = shin folds back towards the body; past 120 the foot can reach the body
-ids = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]   # FL abd, hip, knee; FR; RL; RR
+# Bus IDs, set before assembly (docs/02-set-servo-ids.md): abduction, hip pitch, knee for FL, FR, RL, RR.
+ids = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 
 [joints]
 # Leg order everywhere: FL, FR, RL, RR. Joint order: abduction, hip pitch, knee.
@@ -200,7 +201,7 @@ bulk_capacitor_uf = 1000
 # ------------------------------------------------------------------------------------------------
 [bus]
 baud = 1000000
-uart_tx_gpio = 17                       # ESP32 UART2 -> adapter RXD... see docs/04-wiring-and-power.md
+uart_tx_gpio = 17                       # ESP32 UART2 TX, to the adapter's UART header (docs/04-wiring-and-power.md)
 uart_rx_gpio = 16
 return_delay_us = 0                     # register 7 is written to 0 (factory: 500 us)
 servo_turnaround_us = 250               # time a servo takes to start answering: guess [measure]
@@ -208,8 +209,8 @@ feedback_len = 15                       # registers 56 to 70
 control_hz = 50
 # Transport delay the simulator puts between a measurement and the motion it causes, and the
 # range a learning run should randomise over. Derived in docs/derivations/04-bus-timing.md.
-latency_ms = 25.0                       # [measure] with `zancudo-bus cycle` and the firmware's `bus` command
-latency_range_ms = [15.0, 45.0]
+latency_ms = 10.0                       # [measure] with `zancudo-bus cycle` and the firmware's `bus` command
+latency_range_ms = [5.0, 30.0]
 
 [pins]
 i2c_sda_gpio = 21
@@ -227,7 +228,7 @@ gyro_range_dps = 1000
 # ------------------------------------------------------------------------------------------------
 [gait]
 stand_height_mm = 100.0                 # hip point (abduction axis) above the foot centres
-height_range_mm = [70.0, 125.0]
+height_range_mm = [62.0, 125.0]
 step_height_mm = 28.0
 period_ms = { walk = 1600, trot = 600 }
 duty = { walk = 0.80, trot = 0.55 }     # fraction of the cycle a foot is on the ground
@@ -235,10 +236,14 @@ duty = { walk = 0.80, trot = 0.55 }     # fraction of the cycle a foot is on the
 phase = { walk = [0.5, 0.0, 0.25, 0.75], trot = [0.0, 0.5, 0.5, 0.0] }
 sway_mm = { walk = 22.0, trot = 0.0 }   # the body leans away from the leg in the air
 max_speed_mm_s = { walk = 60.0, trot = 180.0 }
-max_lateral_mm_s = 60.0
+max_lateral_mm_s = 40.0
 max_yaw_deg_s = 40.0
 max_step_mm = 60.0                      # longest stride the feet are allowed
-stand_up_ms = 1500
+sit_height_mm = 62.0                    # the height it lowers to before torque drops, and rises from
+accel_mm_s2 = 200.0                     # how fast a velocity command is followed
+height_rate_mm_s = 40.0
+stand_up_deg_s = 60.0                   # joint speed while it gathers its legs after arming
+reach_fraction = 0.98                   # never straighten a leg past this share of its reach
 
 [safety]
 # "Safe" for this robot: all twelve servos with torque off. It folds onto its belly from about 90 mm.

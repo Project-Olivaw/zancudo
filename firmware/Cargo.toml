@@ -15,11 +15,11 @@ resolver = "2"
 members = [
     "zancudo-params",
     "zancudo-sts",
-    # "zancudo-kin",
-    # "zancudo-gait",
-    # "zancudo-safety",
-    # "zancudo-core",
-    # "zancudo-sitl",
+    "zancudo-kin",
+    "zancudo-gait",
+    "zancudo-safety",
+    "zancudo-core",
+    "zancudo-sitl",
     # "zancudo-bus",
 ]
 exclude = ["zancudo-board", "zancudo-fw"]
