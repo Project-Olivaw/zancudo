@@ -1,0 +1,155 @@
+[
+ {
+  "id": "A1",
+  "title": "Abduction servo onto the stand",
+  "tag": "servo 1",
+  "need": [
+   "1 x bench stand",
+   "1 x STS3215 servo, 12 V",
+   "4 x M2 x 6 self-tapping"
+  ],
+  "img": "a1",
+  "text": "Feed the cable through the window, seat the back of the servo against the upright and drive four M2 screws from behind. The horn points away from the upright. Snug, not tight: the screws cut their own thread in the case."
+ },
+ {
+  "id": "A2",
+  "title": "Hip bracket onto the horn",
+  "tag": "",
+  "need": [
+   "1 x hip bracket",
+   "4 x M3 x 6"
+  ],
+  "img": "a2",
+  "text": "Bracket A for this leg. Its small plate goes flat on the horn, the shelf points away from the stand. Four M3 x 6 from inside the bracket into the horn. **Do this before the next step:** the hip servo will cover these screws."
+ },
+ {
+  "id": "A3",
+  "title": "Hip servo into the bracket",
+  "tag": "servo 2",
+  "need": [
+   "1 x STS3215 servo, 12 V",
+   "4 x M2 x 6 self-tapping"
+  ],
+  "img": "a3",
+  "text": "The servo stands on the shelf with its horn at the bottom, facing outwards. Four M2 screws through the bracket's back wall into the back of the servo. Lead its cable out through the wall's window."
+ },
+ {
+  "id": "A4",
+  "title": "Thigh onto the hip horn",
+  "tag": "",
+  "need": [
+   "1 x thigh",
+   "4 x M3 x 6"
+  ],
+  "img": "a4",
+  "text": "Flanges towards the stand, the round hole at the bottom. With the servo centred the thigh points straight down. Four M3 x 6 into the horn."
+ },
+ {
+  "id": "A5",
+  "title": "Knee servo onto the thigh",
+  "tag": "servo 3",
+  "need": [
+   "1 x STS3215 servo, 12 V",
+   "4 x M2 x 6 self-tapping"
+  ],
+  "img": "a5",
+  "text": "From the inner side, between the flanges: the horn goes into the round hole, and the face of the servo lies against the thigh. Four M2 screws from the outer face through the thigh into the servo."
+ },
+ {
+  "id": "A6",
+  "title": "Shin onto the knee horn",
+  "tag": "",
+  "need": [
+   "1 x shin",
+   "4 x M3 x 8"
+  ],
+  "img": "a6",
+  "text": "The shin's hub goes into the round hole from the outer side and meets the horn. With the servo centred the shin points straight down, in line with the thigh. Four M3 x 8 into the horn."
+ },
+ {
+  "id": "A7",
+  "title": "Foot",
+  "tag": "",
+  "need": [
+   "1 x foot (TPU)",
+   "1 x M3 x 10"
+  ],
+  "img": "a7",
+  "text": "Push the TPU foot over the tongue at the end of the shin until the holes line up, then one M3 x 10 through the foot into the shin's insert. Stop when the head touches: TPU squashes."
+ },
+ {
+  "id": "A8",
+  "title": "Chain the cables and test",
+  "tag": "",
+  "need": [],
+  "img": "a8",
+  "text": "Clamp the stand down. One cable from the adapter to servo 1, one from 1 to 2, one from 2 to 3, each with enough slack for the joint it crosses. Then run every check in [one leg on the bench](../03-one-leg-on-the-bench.md) before building another leg."
+ },
+ {
+  "id": "B1",
+  "title": "Switch",
+  "tag": "",
+  "need": [
+   "1 x body",
+   "1 x rocker switch"
+  ],
+  "img": "b1",
+  "text": "Solder its two wires first (it sits in the battery's positive lead, after the fuse), then press the switch into the opening in the left wall from outside until it snaps."
+ },
+ {
+  "id": "B2",
+  "title": "A leg into each corner",
+  "tag": "x 4",
+  "need": [
+   "4 x M2 x 6 self-tapping"
+  ],
+  "img": "b2",
+  "text": "Lower the leg so its abduction servo sits in the corner, its back against the inner wall and its cable through the window into the bay. Four M2 screws from inside the bay, through the wall, into the servo. Front left first, then the other three."
+ },
+ {
+  "id": "B3",
+  "title": "Check the numbers",
+  "tag": "",
+  "need": [],
+  "img": "b3",
+  "text": "Before going on, read the number written on every servo against this picture. Front is the end the knees of legs 1 to 6 point to."
+ },
+ {
+  "id": "C1",
+  "title": "Boards onto the deck",
+  "tag": "",
+  "need": [
+   "1 x deck",
+   "1 x ESP32 DevKit V1",
+   "1 x Bus Servo Adapter (A)",
+   "1 x GY-6500 IMU",
+   "1 x 5 V converter",
+   "1 x power board",
+   "4 x M2 x 6 self-tapping"
+  ],
+  "img": "c1",
+  "text": "The servo adapter stands on its four pillars with four M2 screws. The ESP32 sits between the two cable-tie slots, USB port towards the edge, held by a cable tie over foam tape. The IMU, the 5 V converter and the power board go on foam tape. **The IMU must lie flat and square to the deck:** it is how the robot knows it has fallen."
+ },
+ {
+  "id": "C3",
+  "title": "Close the deck",
+  "tag": "",
+  "need": [
+   "4 x M3 x 8"
+  ],
+  "img": "c3",
+  "text": "Tuck the cables into the bay, clear of the battery's space in the middle, and lower the deck onto the four posts. Four M3 x 8."
+ },
+ {
+  "id": "D1",
+  "title": "Battery and door",
+  "tag": "",
+  "need": [
+   "1 x LiPo 3S 2200",
+   "1 x battery door",
+   "2 x M3 x 8"
+  ],
+  "img": "d1",
+  "text": "Robot on its back, switch off. The pack lies in the middle of the bay with its leads towards the rear; the door's two rails press it against the deck. Two M3 x 8 into the door posts. Plug the battery in last, and unplug it whenever the robot is not in use."
+ }
+]

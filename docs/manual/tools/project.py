@@ -1,15 +1,18 @@
 """What this manual is about. Everything project-specific that the shared tools need lives here.
 Fill in every TODO, then run ../build.sh."""
-NAME = "TODO Robot Name"
-SUBTITLE = "TODO one line: what it is and what makes it move"
-SUMMARY = "TODO two sentences for the top of the Markdown manual, ending with the piece counts."
+NAME = "Zancudo"
+SUBTITLE = "A four-legged robot on twelve serial bus servos: three per leg, one wire for all of them"
+SUMMARY = ("**Designed and simulated. Not built yet:** these steps were written from the CAD, before any part was "
+           "printed, and every picture is a drawing of the model. "
+           "A quadruped with three servos per leg, built one leg at a time, the first of them on a bench stand. "
+           "17 printed pieces, 12 servos, 58 M3 screws, 52 M2 screws and 10 inserts.")
 AUTHOR = "Juan Manuel Young Hoyos"
 HANDLE = "@Youngermaster"
 VERSION = "1.0"
-PLACE_DATE = "Medellín, TODO month year"
-REPO = "https://github.com/Project-Olivaw/TODO"
-KEYWORDS = "3D printing, robot, TODO"
-PDF = "TODO-assembly-manual.pdf"
+PLACE_DATE = "Medellín, December 2026"
+REPO = "https://github.com/Project-Olivaw/zancudo"
+KEYWORDS = "3D printing, robot, quadruped, serial bus servo, STS3215, ESP32"
+PDF = "zancudo-assembly-manual.pdf"
 STEP = "hardware/cad/zancudo-assembly.step"          # the whole robot as one STEP file, from the repository root
 
 # (label, link, what is there): cover, About page, top of the Markdown manual
@@ -17,10 +20,11 @@ LINKS = [
     ("This robot", REPO, "This robot: CAD, print files, bill of materials, this manual"),
     ("Project Olivaw", "https://github.com/Project-Olivaw", "Everything else in Project Olivaw"),
 ]
-FACTS = [("Pieces", "TODO printed, TODO bought")]     # extra rows on the cover
+FACTS = [("Status", "designed and simulated, not built yet"),
+         ("Pieces", "17 printed, 12 servos, 110 screws, 10 inserts")]
 
-CONTENT_MODULES = ["content"]      # text, in reading order
-SHOT_MODULES = ["shots"]           # pictures
+CONTENT_MODULES = ["content_a", "content_b", "content_c"]      # text, in reading order
+SHOT_MODULES = ["shots_a", "shots_b"]           # pictures
 
 # part-name prefix -> colour, first match wins. Names are the component names in the STEP file.
 # Screws (scr6_ ... scr20_), washers (wsh), inserts (ins_) and bearings (brg_) are coloured by the kit.
