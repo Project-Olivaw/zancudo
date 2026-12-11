@@ -103,13 +103,17 @@ def render() -> str:
         ("voltage_time_ms", "u32", "How long a voltage must stay out of range."),
         ("missed_feedback_cycles", "u8", "Cycles a servo may miss in a row."),
         ("sit_ms", "u32", "Time allowed for sitting down."),
+        ("servo_max_torque_permille", "u16", "Servo EEPROM: maximum torque (register 16)."),
+        ("servo_protection_current_raw", "u16", "Servo EEPROM: protection current (register 28), raw units."),
+        ("servo_overload_torque_percent", "u8", "Servo EEPROM: overload torque (register 36)."),
+        ("servo_protection_time_10ms", "u8", "Servo EEPROM: protection time (register 35), units of 10 ms."),
     ):
         const(key.upper(), ty, str(s[key]), doc)
     const("TILT_LIMIT_DDEG", "i16", str(round(s["tilt_limit_deg"] * 10)), "Tilt from level (0.1 deg) at which torque drops.")
     add("")
     add("// Bus, pins and IMU.")
     const("BUS_BAUD", "u32", str(bus["baud"]), "Servo bus speed.")
-    const("SERVO_TURNAROUND_US", "u32", str(bus["servo_turnaround_us"]), "Time a servo takes to start answering. A guess until measured.")
+    const("SERVO_TURNAROUND_US", "u32", str(bus["servo_turnaround_us"]), "Servo answer delay: a guess until measured.")
     const("UART_TX_GPIO", "u8", str(bus["uart_tx_gpio"]), "Bus UART transmit pin.")
     const("UART_RX_GPIO", "u8", str(bus["uart_rx_gpio"]), "Bus UART receive pin.")
     const("I2C_SDA_GPIO", "u8", str(pins["i2c_sda_gpio"]), "IMU data pin.")

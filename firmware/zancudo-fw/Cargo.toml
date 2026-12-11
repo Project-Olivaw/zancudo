@@ -1,0 +1,45 @@
+[package]
+name = "zancudo-fw"
+description = "Zancudo's firmware for an ESP32 DevKit V1: a thin Embassy shell around zancudo-core. Servo bus at 50 Hz, IMU, serial console"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+publish = false
+
+# The esp-* crates are pinned exactly and bumped together as one set (see lazaro and sesame-fw).
+[dependencies]
+esp-hal = { version = "=1.2.2", features = ["esp32", "unstable"] }
+esp-rtos = { version = "=0.4.0", features = ["esp32", "embassy"] }
+esp-bootloader-esp-idf = { version = "=0.6.0", features = ["esp32"] }
+esp-println = { version = "=0.18.0", features = ["esp32"] }
+embassy-executor = "=0.10.0"
+embassy-time = "=0.5.1"
+embassy-sync = "=0.8.0"
+heapless = "0.9"
+zancudo-board = { path = "../zancudo-board" }
+zancudo-core = { path = "../zancudo-core" }
+
+# esp-hal misbehaves unoptimised (timing, boot): keep dev builds at -Os.
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+codegen-units = 1
+debug = 2
+debug-assertions = false
+incremental = false
+lto = "fat"
+opt-level = "s"
+overflow-checks = false
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+cast_possible_truncation = "allow"
+doc_markdown = "allow"

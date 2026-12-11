@@ -1,0 +1,12 @@
+[build]
+target = "xtensa-esp32-none-elf"
+# Separate from the host crates' `target/` so device and host builds never fight over the lock.
+target-dir = "../target-xtensa"
+
+[target.xtensa-esp32-none-elf]
+runner = "espflash flash --monitor --chip esp32"
+# GNU LD, as in esp-hal's own examples: esp-hal's linker script and no crt0.
+rustflags = ["-C", "link-arg=-Wl,-Tlinkall.x", "-C", "link-arg=-nostartfiles"]
+
+[unstable]
+build-std = ["core"]

@@ -230,7 +230,7 @@ gyro_range_dps = 1000
 stand_height_mm = 100.0                 # hip point (abduction axis) above the foot centres
 height_range_mm = [62.0, 125.0]
 step_height_mm = 28.0
-period_ms = { walk = 1600, trot = 600 }
+period_ms = { walk = 1600, trot = 800 }
 duty = { walk = 0.80, trot = 0.55 }     # fraction of the cycle a foot is on the ground
 # Phase of each leg's touchdown in the cycle (FL, FR, RL, RR).
 phase = { walk = [0.5, 0.0, 0.25, 0.75], trot = [0.0, 0.5, 0.5, 0.0] }
@@ -246,7 +246,8 @@ stand_up_deg_s = 60.0                   # joint speed while it gathers its legs 
 reach_fraction = 0.98                   # never straighten a leg past this share of its reach
 
 [safety]
-# "Safe" for this robot: all twelve servos with torque off. It folds onto its belly from about 90 mm.
+# "Safe" for this robot: all twelve servos with torque off. After sitting it drops 55 mm onto its belly
+# (93 mm from standing height).
 command_timeout_ms = 500                # no command: stop walking, keep standing
 link_timeout_ms = 3000                  # still no command: sit down, then torque off
 torque_limit_permille = 600             # written to every servo's torque limit register

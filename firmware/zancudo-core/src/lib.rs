@@ -18,7 +18,9 @@
 pub mod command;
 pub mod config;
 pub mod frames;
+pub mod imu;
 mod robot;
+pub mod stats;
 
 pub use robot::{Mode, Output, Reply, Robot};
 pub use zancudo_gait::GaitKind;

@@ -20,7 +20,7 @@ members = [
     "zancudo-safety",
     "zancudo-core",
     "zancudo-sitl",
-    # "zancudo-bus",
+    "zancudo-bus",
 ]
 exclude = ["zancudo-board", "zancudo-fw"]
 

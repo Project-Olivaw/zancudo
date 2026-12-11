@@ -84,7 +84,7 @@ pub const WALK_SWAY_MM: f32 = 22.0;
 /// Top speed of the walk.
 pub const WALK_MAX_SPEED_MM_S: f32 = 60.0;
 /// Cycle time of the trot.
-pub const TROT_PERIOD_MS: f32 = 600.0;
+pub const TROT_PERIOD_MS: f32 = 800.0;
 /// Stance share of the trot.
 pub const TROT_DUTY: f32 = 0.55;
 /// Touchdown phase of each leg in the trot.
@@ -119,13 +119,21 @@ pub const VOLTAGE_TIME_MS: u32 = 300;
 pub const MISSED_FEEDBACK_CYCLES: u8 = 5;
 /// Time allowed for sitting down.
 pub const SIT_MS: u32 = 1200;
+/// Servo EEPROM: maximum torque (register 16).
+pub const SERVO_MAX_TORQUE_PERMILLE: u16 = 800;
+/// Servo EEPROM: protection current (register 28), raw units.
+pub const SERVO_PROTECTION_CURRENT_RAW: u16 = 310;
+/// Servo EEPROM: overload torque (register 36).
+pub const SERVO_OVERLOAD_TORQUE_PERCENT: u8 = 60;
+/// Servo EEPROM: protection time (register 35), units of 10 ms.
+pub const SERVO_PROTECTION_TIME_10MS: u8 = 100;
 /// Tilt from level (0.1 deg) at which torque drops.
 pub const TILT_LIMIT_DDEG: i16 = 600;
 
 // Bus, pins and IMU.
 /// Servo bus speed.
 pub const BUS_BAUD: u32 = 1000000;
-/// Time a servo takes to start answering. A guess until measured.
+/// Servo answer delay: a guess until measured.
 pub const SERVO_TURNAROUND_US: u32 = 250;
 /// Bus UART transmit pin.
 pub const UART_TX_GPIO: u8 = 17;

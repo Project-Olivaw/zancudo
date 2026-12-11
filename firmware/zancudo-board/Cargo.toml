@@ -1,0 +1,23 @@
+[package]
+name = "zancudo-board"
+description = "Board support for Zancudo on an ESP32 DevKit V1: the servo bus UART, the console, I2C for the IMU, the LED and the watchdog"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+publish = false
+
+# esp-* crates move together: pinned exactly, bumped as a set (the set lazaro and sesame-fw use).
+[dependencies]
+esp-hal = { version = "=1.2.2", features = ["esp32", "unstable"] }
+zancudo-params = { path = "../zancudo-params" }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+doc_markdown = "allow"

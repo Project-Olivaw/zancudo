@@ -1,0 +1,340 @@
+{
+ "note": "Computed by sim/src/zancudo_sim/fixtures.py from the packet rules of Feetech's SDK. Not captured from a servo. Do not edit: run `uv run zancudo fixtures` in sim/.",
+ "cases": [
+  {
+   "name": "ping_1",
+   "kind": "ping",
+   "id": 1,
+   "bytes": [
+    255,
+    255,
+    1,
+    2,
+    1,
+    251
+   ]
+  },
+  {
+   "name": "read_position_3",
+   "kind": "read",
+   "id": 3,
+   "addr": 56,
+   "len": 2,
+   "bytes": [
+    255,
+    255,
+    3,
+    4,
+    2,
+    56,
+    2,
+    188
+   ]
+  },
+  {
+   "name": "write_id_1_to_7",
+   "kind": "write",
+   "id": 1,
+   "addr": 5,
+   "data": [
+    7
+   ],
+   "bytes": [
+    255,
+    255,
+    1,
+    4,
+    3,
+    5,
+    7,
+    235
+   ]
+  },
+  {
+   "name": "unlock_eeprom_1",
+   "kind": "write",
+   "id": 1,
+   "addr": 55,
+   "data": [
+    0
+   ],
+   "bytes": [
+    255,
+    255,
+    1,
+    4,
+    3,
+    55,
+    0,
+    192
+   ]
+  },
+  {
+   "name": "torque_off_all",
+   "kind": "write",
+   "id": 254,
+   "addr": 40,
+   "data": [
+    0
+   ],
+   "bytes": [
+    255,
+    255,
+    254,
+    4,
+    3,
+    40,
+    0,
+    210
+   ]
+  },
+  {
+   "name": "centre_calibration_5",
+   "kind": "write",
+   "id": 5,
+   "addr": 40,
+   "data": [
+    128
+   ],
+   "bytes": [
+    255,
+    255,
+    5,
+    4,
+    3,
+    40,
+    128,
+    75
+   ]
+  },
+  {
+   "name": "goal_2_to_3000",
+   "kind": "write",
+   "id": 2,
+   "addr": 42,
+   "data": [
+    184,
+    11
+   ],
+   "bytes": [
+    255,
+    255,
+    2,
+    5,
+    3,
+    42,
+    184,
+    11,
+    8
+   ]
+  },
+  {
+   "name": "reg_write_goal_4",
+   "kind": "reg_write",
+   "id": 4,
+   "addr": 42,
+   "data": [
+    0,
+    4
+   ],
+   "bytes": [
+    255,
+    255,
+    4,
+    5,
+    4,
+    42,
+    0,
+    4,
+    196
+   ]
+  },
+  {
+   "name": "action_all",
+   "kind": "action",
+   "id": 254,
+   "bytes": [
+    255,
+    255,
+    254,
+    2,
+    5,
+    250
+   ]
+  },
+  {
+   "name": "sync_read_feedback_12",
+   "kind": "sync_read",
+   "addr": 56,
+   "len": 15,
+   "ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "bytes": [
+    255,
+    255,
+    254,
+    16,
+    130,
+    56,
+    15,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    218
+   ]
+  },
+  {
+   "name": "sync_write_positions_12",
+   "kind": "sync_write_positions",
+   "ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "ticks": [
+    2048,
+    1608,
+    2927,
+    2048,
+    2488,
+    1169,
+    2048,
+    2488,
+    1169,
+    2048,
+    1608,
+    2927
+   ],
+   "bytes": [
+    255,
+    255,
+    254,
+    40,
+    131,
+    42,
+    2,
+    1,
+    0,
+    8,
+    2,
+    72,
+    6,
+    3,
+    111,
+    11,
+    4,
+    0,
+    8,
+    5,
+    184,
+    9,
+    6,
+    145,
+    4,
+    7,
+    0,
+    8,
+    8,
+    184,
+    9,
+    9,
+    145,
+    4,
+    10,
+    0,
+    8,
+    11,
+    72,
+    6,
+    12,
+    111,
+    11,
+    128
+   ]
+  },
+  {
+   "name": "status_feedback_9",
+   "kind": "status_feedback",
+   "id": 9,
+   "error": 0,
+   "bytes": [
+    255,
+    255,
+    9,
+    17,
+    0,
+    255,
+    7,
+    120,
+    128,
+    56,
+    5,
+    118,
+    31,
+    0,
+    0,
+    1,
+    0,
+    0,
+    45,
+    0,
+    231
+   ],
+   "expect": {
+    "position_ticks": 2047,
+    "speed_ticks_s": -120,
+    "load_permille": -312,
+    "voltage_dv": 118,
+    "temperature_c": 31,
+    "status": 0,
+    "moving": true,
+    "current_raw": 45
+   }
+  },
+  {
+   "name": "status_ping_overheat_6",
+   "kind": "status",
+   "id": 6,
+   "error": 4,
+   "params": [],
+   "bytes": [
+    255,
+    255,
+    6,
+    2,
+    4,
+    243
+   ]
+  }
+ ]
+}
