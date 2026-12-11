@@ -16,7 +16,14 @@ PDF version: [zancudo-assembly-manual.pdf](zancudo-assembly-manual.pdf)
 
 Zancudo is four small builds: a **leg**, four times; the **body** that the legs drop into; the **deck** with the electronics; and the **battery** behind a door in the belly. The first leg is built on a bench stand and tested there, alone, before the other three exist.
 
-<p align="center"><img src="img/map.png" width="80%"></p>
+| Build | What it is | Steps |
+| --- | --- | --- |
+| A  leg | Three servos, a bracket, a thigh, a shin and a foot. The first on the bench stand | A1 to A8 |
+| B  body | The tray the four abduction servos sit in, and the switch | B1 to B3 |
+| C  deck | The lid, with the controller, the servo adapter, the IMU and the power board | C1 to C3 |
+| D  battery | The pack and its door, last | D1 |
+
+<p align="center"><img src="img/map.png" width="66%"></p>
 
 In every picture the **coloured** parts are the ones you add in that step. **Pale** parts are already there. A blue arrow shows the way a part goes on. Small black screws are the M2 self-tapping screws that hold a servo by its case.
 
@@ -29,13 +36,6 @@ Screws are colour-coded by length in the pictures (real ones are all the same co
 | M3 x 10 | purple |
 
 Yellow cylinders are heat-set inserts, light grey discs are washers.
-
-| Build | What it is | Steps |
-| --- | --- | --- |
-| A  leg | Three servos, a bracket, a thigh, a shin and a foot. The first on the bench stand | A1 to A8 |
-| B  body | The tray the four abduction servos sit in, and the switch | B1 to B3 |
-| C  deck | The lid, with the controller, the servo adapter, the IMU and the power board | C1 to C3 |
-| D  battery | The pack and its door, last | D1 |
 
 ## Parts
 

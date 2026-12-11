@@ -1,7 +1,7 @@
 {
-  "name": "TODO-video",
+  "name": "zancudo-video",
   "version": "1.0.0",
-  "description": "The 16:9 YouTube tutorial for TODO (see README.md)",
+  "description": "The 16:9 YouTube tutorial for Zancudo (see README.md)",
   "private": true,
   "license": "UNLICENSED",
   "dependencies": {
